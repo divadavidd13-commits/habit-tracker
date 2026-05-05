@@ -1,0 +1,85 @@
+// Load habits
+let habits = JSON.parse(localStorage.getItem("habits")) || [];
+
+// Button click
+document.getElementById("addBtn").addEventListener("click", addHabit);
+
+// Add habit
+function addHabit() {
+  let input = document.getElementById("habitInput");
+  let habitText = input.value;
+
+  if (habitText === "") return;
+
+  habits.push({
+    name: habitText,
+    done: false,
+    streak: 0,
+    lastDone: null
+  });
+
+  localStorage.setItem("habits", JSON.stringify(habits));
+
+  input.value = "";
+  displayHabits();
+}
+
+// Display habits
+function displayHabits() {
+  let list = document.getElementById("habitList");
+  list.innerHTML = "";
+
+  habits.forEach((h, index) => {
+    let li = document.createElement("li");
+
+    li.innerHTML = `
+      ${h.name} (🔥 ${h.streak})
+      <button onclick="toggleDone(${index})">
+        ${h.done ? "✔️" : "Mark Done"}
+      </button>
+      <button onclick="deleteHabit(${index})">Delete</button>
+    `;
+
+    list.appendChild(li);
+  });
+}
+
+// Toggle done + streak logic
+function toggleDone(index) {
+  let today = new Date().toDateString();
+
+  if (!habits[index].done) {
+    let last = habits[index].lastDone;
+
+    if (last) {
+      let yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+
+      if (new Date(last).toDateString() === yesterday.toDateString()) {
+        habits[index].streak += 1;
+      } else {
+        habits[index].streak = 1;
+      }
+    } else {
+      habits[index].streak = 1;
+    }
+
+    habits[index].lastDone = today;
+    habits[index].done = true;
+  } else {
+    habits[index].done = false;
+  }
+
+  localStorage.setItem("habits", JSON.stringify(habits));
+  displayHabits();
+}
+
+// Delete habit
+function deleteHabit(index) {
+  habits.splice(index, 1);
+  localStorage.setItem("habits", JSON.stringify(habits));
+  displayHabits();
+}
+
+// Loa on start
+displayHabits();

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Habit Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Habit Tracker 🔥</h1>
+
+  <input type="text" id="habitInput" placeholder="Enter a habit">
+  <button id="addBtn">Add Habit</button>
+
+  <ul id="habitList"></ul>
+
+  <script src="script.js"></script>
+</body>
+</html>
